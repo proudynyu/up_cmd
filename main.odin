@@ -5,7 +5,22 @@ import "core:fmt"
 import "core:os"
 
 show_help_message :: proc() {
-    fmt.println("TODO")
+    fmt.println("up — checkout and pull Git branches")
+    fmt.println()
+    fmt.println("Usage:")
+    fmt.println("  up <branches>")
+    fmt.println()
+    fmt.println("Arguments:")
+    fmt.println("  <branches>   Comma-separated branch names (e.g. main or main,develop)")
+    fmt.println()
+    fmt.println("For each branch, runs:")
+    fmt.println("  git checkout <branch>")
+    fmt.println("  git pull")
+    fmt.println()
+    fmt.println("Must be run inside a Git repository. Stops on the first failed command.")
+    fmt.println()
+    fmt.println("Options:")
+    fmt.println("  -h, --help   Show this help message")
 }
 
 parse_args :: proc() -> []string {
@@ -63,9 +78,6 @@ exec_cmd :: proc(cmd: os.Process_Desc) -> os.Error {
     if !state.success {
         fmt.println("The command did not execute with success")
     }
-    fmt.printfln("Executed system time: %i", state.system_time)
-    fmt.printfln("Executed user time: %i", state.user_time)
-
     return nil
 }
 
